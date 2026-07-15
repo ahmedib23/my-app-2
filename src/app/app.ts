@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ProductService } from './product-service';
+import { ProductI } from './product-i';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +11,8 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('my-app');
+  products: ProductI[] = []
+  constructor(private prodService: ProductService) {
+    this.products = this.prodService.getProducts();
+  }
 }
